@@ -1,0 +1,40 @@
+.msd-chapter { --trace: color-mix(in srgb, var(--text) 42%, #139a88); }
+.msd-chapter h1, .msd-chapter h2 { font-family: system-ui, sans-serif; line-height: 1.2; letter-spacing: -.035em }
+.msd-chapter h1 { font-size: clamp(2em, 5vw, 3em); margin-bottom: .18em }
+.msd-chapter h2 { margin-top: 2.2em; padding-top: .9em; border-top: 1px solid var(--border); font-size: 1.85em }
+.msd-chapter h3 { font-size: 1.1em; color: var(--accent) }
+.msd-chapter .edition { color: var(--muted); font-size: .95em }
+.msd-chapter li { margin: .38em 0 }
+.msd-chapter li::marker { color: var(--accent) }
+.msd-chapter .msa-board { width: 100%; height: auto; display: block; font: 16px ui-monospace, monospace; fill: var(--text) }
+.msa-board .panel { stroke: var(--border); fill: var(--surface); stroke-width: 1.5 }
+.msa-board .port { fill: var(--background); stroke: var(--trace); stroke-width: 1.6 }
+.msa-board .wire { fill: none; stroke: var(--trace); stroke-width: 2 }
+.msa-board .cap { fill: var(--accent); font-size: 14px; letter-spacing: 1.25px; font-weight: bold }
+.msa-board .label { fill: var(--muted); font-size: 14px }
+.msa-board .terminal { fill: var(--trace) }
+.msa-board .pulse { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 175; animation: msa-signal 3.4s linear infinite }
+@keyframes msa-signal { to { stroke-dashoffset: -183 } }
+@media (prefers-reduced-motion: reduce), print { .msa-board .pulse { display: none } }
+.msd-chapter .figure-controls { display: flex; flex-wrap: wrap; gap: .55em 1em; font-size: .9em; margin-top: 1em }
+.msd-chapter .figure-controls label { cursor: pointer }
+.msd-chapter .figure-controls .zoom { display: none }
+.msd-chapter:has(#msa-pause:checked) .pulse { display: none }
+.msd-chapter h2:first-of-type { margin-top: 1.1em }
+@media screen and (max-width: 680px) {
+  .msd-chapter .figure-controls .zoom { display: inline-block }
+  .msd-chapter .msd-svg { overflow-x: auto }
+  .msd-chapter:has(#msa-zoom:checked) .msa-board { min-width: 680px }
+}
+@media print {
+  .msd-chapter { font-size: 12.4px; line-height: 1.43 }
+  .msd-chapter h2 { break-before: page; margin-top: 0; padding-top: .45em }
+  .msd-chapter h2:first-of-type { break-before: auto; margin-top: 1em }
+  .msd-chapter h3 { margin: 1.05em 0 .35em; break-after: avoid }
+  .msd-chapter :is(p,ul,ol,table,.katex-display) { margin: .55em 0 }
+  .msd-chapter :is(th,td) { padding: .34em .55em }
+  .msd-chapter :is(table,pre,.msd-svg) { break-inside: avoid }
+  .msd-chapter pre { font-size: 10.4px; line-height: 1.32; padding: .75em }
+}
+
+@media print { .msd-ui, .msd-chapter .figure-controls { display: none !important } }

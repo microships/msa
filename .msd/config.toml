@@ -1,0 +1,27 @@
+version = 1
+project = "Microship Assembly"
+
+[config]
+theme = "copper-dark"
+margin = "0 auto"
+padding = "2rem"
+spacing = 1.65
+width = "98ch"
+
+[config.font]
+type = "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
+size = "14px"
+file = ""
+
+[config.ui]
+theme-selector = true
+font-size-selector = true
+font-type-selector = true
+width-selector = true
+
+[config.pdf]
+size = "A4"
+margin = "18mm"
+
+[index]
+files = [ "intro.md" ]

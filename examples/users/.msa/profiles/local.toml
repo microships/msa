@@ -1,0 +1,11 @@
+[entries.http-api]
+cKey = "stdlib-http"
+addr = "${USERS_ADDR}"
+timeoutMs = 2000
+
+[outros.identity-store]
+cKey = "sqlite"
+path = "${USERS_DB}"
+
+[outros.confirmation-mail]
+cKey = "${MAILER}"

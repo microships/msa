@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 226" class="msa-board" role="img" aria-label="Environment then secrets then process overrides. A scoped factory resolves the selected name.">
+  <rect x="2" y="2" width="796" height="222" rx="14" class="panel"/>
+  <text x="26" y="37" class="cap">LOWEST PRIORITY</text><text x="774" y="37" text-anchor="end" class="cap">HIGHEST PRIORITY</text>
+  <g class="port">
+    <rect x="26" y="59" width="206" height="50" rx="7"/>
+    <rect x="297" y="59" width="206" height="50" rx="7"/>
+    <rect x="568" y="59" width="206" height="50" rx="7"/>
+    <rect x="26" y="148" width="748" height="53" rx="7"/>
+  </g>
+  <path d="M232 84H296M288 77L296 84L288 91M503 84H567M559 77L567 84L559 91M671 109V148M664 140L671 148L678 140" class="wire"/>
+  <g text-anchor="middle">
+    <text x="129" y="90">environment</text><text x="400" y="90">secrets</text><text x="671" y="90">process</text>
+    <text x="400" y="180">SMTP factory  →  resolve(SMTP_PASSWORD)  →  private input</text>
+  </g>
+</svg>

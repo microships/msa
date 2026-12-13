@@ -1,0 +1,4 @@
+.DS_Store
+msd/dist/
+**/.msa/secrets/*
+!**/.msa/secrets/.gitignore
