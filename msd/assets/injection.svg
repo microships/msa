@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 226" class="msa-board" role="img" aria-label="Environment then secrets then process overrides. A scoped factory resolves the selected name.">
-  <rect x="2" y="2" width="796" height="222" rx="14" class="panel"/>
-  <text x="26" y="37" class="cap">LOWEST PRIORITY</text><text x="774" y="37" text-anchor="end" class="cap">HIGHEST PRIORITY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 197" class="msa-board" role="img" aria-label="The host authorizes exit.userStore before looking up DB_PASSWORD in the process or in the stage private file. Only mysql receives it.">
+  <rect x="2" y="2" width="796" height="193" rx="14" class="panel"/>
+  <g class="cap"><text x="24" y="36">01 / REFERENCE</text><text x="299" y="36">02 / AUTHORIZE</text><text x="575" y="36">03 / RESOLVE</text></g>
   <g class="port">
-    <rect x="26" y="59" width="206" height="50" rx="7"/>
-    <rect x="297" y="59" width="206" height="50" rx="7"/>
-    <rect x="568" y="59" width="206" height="50" rx="7"/>
-    <rect x="26" y="148" width="748" height="53" rx="7"/>
+    <rect x="24" y="57" width="202" height="77" rx="7"/>
+    <rect x="299" y="57" width="202" height="77" rx="7"/>
+    <rect x="575" y="57" width="201" height="77" rx="7"/>
   </g>
-  <path d="M232 84H296M288 77L296 84L288 91M503 84H567M559 77L567 84L559 91M671 109V148M664 140L671 148L678 140" class="wire"/>
+  <path d="M226 95H298M290 88L298 95L290 102M501 95H574M566 88L574 95L566 102" class="wire"/>
   <g text-anchor="middle">
-    <text x="129" y="90">environment</text><text x="400" y="90">secrets</text><text x="671" y="90">process</text>
-    <text x="400" y="180">SMTP factory  →  resolve(SMTP_PASSWORD)  →  private input</text>
+    <text x="125" y="90">$DB_PASSWORD</text><text class="label" x="125" y="114">stage.toml</text>
+    <text x="400" y="90">exit.userStore</text><text class="label" x="400" y="114">mysql · password</text>
+    <text x="675" y="90">process first</text><text class="label" x="675" y="114">then stage.env</text>
+    <text x="400" y="169" class="label">Only the selected MySQL adapter receives the private input.</text>
   </g>
 </svg>

@@ -38,3 +38,43 @@
 }
 
 @media print { .msd-ui, .msd-chapter .figure-controls { display: none !important } }
+
+.msd-chapter .figure-controls { align-items: center; justify-content: space-between }
+.msd-chapter .figure-controls fieldset { border: 1px solid var(--border); border-radius: .6em; padding: .4em .8em .6em; margin: 0 }
+.msd-chapter .figure-controls legend { color: var(--muted); padding: 0 .3em }
+.msd-chapter .figure-controls fieldset label { display: inline-block; padding-right: .6em }
+.msd-chapter .figure-controls input { accent-color: var(--accent); margin: 0 .2em 0 0 }
+.msd-chapter .figure-controls label:has(:checked) { color: var(--accent) }
+.msa-board :is(.msa-mysql,.msa-smtp) { display: none }
+@media screen {
+  .msd-chapter:has(:is(#msa-stage,#msa-prod):checked) .msa-memory,
+  .msd-chapter:has(#msa-prod:checked) .msa-console { display: none }
+  .msd-chapter:has(:is(#msa-stage,#msa-prod):checked) .msa-mysql,
+  .msd-chapter:has(#msa-prod:checked) .msa-smtp { display: inline }
+}
+@media screen {
+  .msd-chapter { overflow-wrap: anywhere }
+  .msd-chapter table { width: 100% }
+  .msd-chapter:has(#msa-local:checked) table:first-of-type tbody tr:nth-child(1),
+  .msd-chapter:has(#msa-stage:checked) table:first-of-type tbody tr:nth-child(2),
+  .msd-chapter:has(#msa-prod:checked) table:first-of-type tbody tr:nth-child(3) {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    box-shadow: inset 2px 0 var(--accent)
+  }
+  .msd-chapter .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .25em }
+}
+@media screen and (max-width: 680px) {
+  .msd-chapter table { font-size: .9em }
+  .msd-chapter :is(td,th) { padding: .45em }
+  .msd-chapter table:first-of-type :is(thead,tbody) { display: block }
+  .msd-chapter table:first-of-type tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr }
+  .msd-chapter table:first-of-type :is(td,th):nth-child(2) { grid-column: 1 / -1; grid-row: 2 }
+  .msd-chapter table:first-of-type th:nth-child(2) { position: absolute; clip-path: inset(50%) }
+  .msd-chapter table:first-of-type td:not(:nth-child(2)) { border-bottom: none; padding-bottom: 0 }
+  .msd-chapter table:first-of-type { display: block }
+  .msd-chapter .figure-controls { row-gap: .6em }
+  .msd-chapter .figure-controls fieldset { width: 100%; display: flex; justify-content: space-between }
+  .msd-chapter pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  .msd-chapter pre code { white-space: inherit }
+}

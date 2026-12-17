@@ -1,0 +1,17 @@
+[entry.readUser]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8080"
+
+[entry.createUser]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8080"
+
+[entry.login]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8080"
+
+[exit.userStore]
+adapter = "memory"
+
+[exit.mailer]
+adapter = "console"

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 214" class="msa-board" role="img" aria-label="The section and factory key select the component and its parameters">
-  <rect x="2" y="2" width="796" height="210" rx="14" class="panel"/>
-  <text x="25" y="38" class="cap">LOOKUP / OUTROS</text>
-  <rect x="24" y="65" width="222" height="109" rx="8" class="port"/>
-  <text x="44" y="103" class="label">fKey</text><text x="44" y="139">confirmation-mail</text>
-  <path d="M246 119H340M331 112L340 119L331 126" class="wire"/>
-  <text x="341" y="38" class="cap">fValue / STAGE</text>
-  <rect x="342" y="65" width="432" height="109" rx="8" class="port"/>
-  <path class="wire" d="M465 65V174"/>
-  <text x="361" y="101" class="label">cKey</text><text x="361" y="138">smtp</text>
-  <text x="487" y="98" class="label">cParams</text>
-  <text x="487" y="126">relay</text><text x="487" y="151">passwordVar → vKey</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" class="msa-board" role="img" aria-label="In stage, looking up exit.userStore returns mysql and its parameter map">
+  <rect x="2" y="2" width="796" height="196" rx="14" class="panel"/>
+  <text x="25" y="36" class="cap">PORT / STAGE</text>
+  <rect x="24" y="59" width="208" height="115" rx="8" class="port"/>
+  <text x="43" y="99" class="label">direction · pKey</text><text x="43" y="135">exit.userStore</text>
+  <path d="M232 116H302M293 109L302 116L293 123" class="wire"/>
+  <text x="304" y="36" class="cap">pValue</text>
+  <rect x="304" y="59" width="470" height="115" rx="8" class="port"/>
+  <path class="wire" d="M421 59V174"/>
+  <text x="326" y="99" class="label">aKey</text><text x="326" y="135">mysql</text>
+  <text x="444" y="91" class="label">aValue</text>
+  <text x="444" y="120">host · port · database</text><text x="444" y="146">username · password</text>
 </svg>

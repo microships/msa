@@ -1,25 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" class="msa-board" role="img" aria-label="Users chip with two handlers and two outgoing adapters">
-  <rect class="panel" x="2" y="2" width="796" height="266" rx="14"/>
-  <g class="cap"><text x="28" y="36">01 / IN</text><text x="291" y="36">02 / CORE</text><text x="572" y="36">03 / OUT</text></g>
-  <path class="wire" d="M188 142H222L240 124V99H291M222 142L240 160V194H291M471 99H572M471 194H508L528 174V131L544 115H572M508 194H572"/>
-  <path class="pulse" d="M188 142H222L240 124V99H291M471 99H572"/>
-  <path class="pulse" d="M222 142L240 160V194H291M471 194H508L528 174V131L544 115H572M508 194H572"/>
-  <g class="port">
-    <rect x="28" y="103" width="160" height="78" rx="8"/>
-    <rect x="291" y="70" width="180" height="58" rx="8"/>
-    <rect x="291" y="165" width="180" height="58" rx="8"/>
-    <rect x="572" y="68" width="202" height="76" rx="8"/>
-    <rect x="572" y="157" width="202" height="74" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" class="msa-board" role="img" aria-label="Users. HTTP entries readUser, createUser and login. Exits userStore and mailer. The table lists adapter selections in each environment.">
+  <rect x="2" y="2" width="796" height="304" rx="15" class="panel"/>
+  <g text-anchor="middle" class="cap">
+    <text x="129" y="38">IN / ENTRIES</text>
+    <text x="400" y="38">USERS</text>
+    <text x="671" y="38">OUT / EXITS</text>
   </g>
-  <g text-anchor="middle">
-    <text x="108" y="137">http-api</text><text x="108" y="160" class="label">stdlib-http</text>
-    <text x="381" y="105">readUser</text><text x="381" y="200">createUser</text>
-    <text x="673" y="100">identity-store</text><text x="673" y="122" class="label">read / write</text>
-    <text x="673" y="188">confirmation-mail</text><text x="673" y="210" class="label">send</text>
+  <path class="wire" d="M225 94H310M225 174H310M225 254H310M490 134H575M490 214H575"/>
+  <path class="pulse" d="M225 94H310M225 174H310M225 254H310M490 134H575M490 214H575"/>
+  <g class="port">
+    <rect x="33" y="62" width="192" height="64" rx="8"/>
+    <rect x="33" y="142" width="192" height="64" rx="8"/>
+    <rect x="33" y="222" width="192" height="64" rx="8"/>
+    <rect x="310" y="62" width="180" height="224" rx="14"/>
+    <rect x="575" y="102" width="192" height="64" rx="8"/>
+    <rect x="575" y="182" width="192" height="64" rx="8"/>
   </g>
   <g class="terminal">
-    <circle cx="188" cy="142" r="4"/><circle cx="222" cy="142" r="4"/><circle cx="291" cy="99" r="4"/><circle cx="291" cy="194" r="4"/>
-    <circle cx="471" cy="99" r="4"/><circle cx="471" cy="194" r="4"/><circle cx="508" cy="194" r="4"/>
-    <circle cx="572" cy="99" r="4"/><circle cx="572" cy="115" r="4"/><circle cx="572" cy="194" r="4"/>
+    <circle cx="225" cy="94" r="4"/><circle cx="225" cy="174" r="4"/><circle cx="225" cy="254" r="4"/>
+    <circle cx="490" cy="134" r="4"/><circle cx="490" cy="214" r="4"/>
+  </g>
+  <path class="wire" d="M300 88l9 6-9 6M300 168l9 6-9 6M300 248l9 6-9 6M565 128l9 6-9 6M565 208l9 6-9 6"/>
+  <g text-anchor="middle">
+    <text x="129" y="90">readUser</text><text x="129" y="111" class="label">GET /users/{id}</text>
+    <text x="129" y="170">createUser</text><text x="129" y="191" class="label">POST /users</text>
+    <text x="129" y="250">login</text><text x="129" y="271" class="label">GET /login</text>
+    <text x="400" y="168" style="font-size:24px">CORE</text>
+    <text x="400" y="193" class="label">encapsulated</text>
+    <text x="671" y="130">userStore</text><text x="671" y="210">mailer</text>
+    <g class="cap">
+      <text x="671" y="151" class="msa-memory">memory</text><text x="671" y="151" class="msa-mysql">mysql</text>
+      <text x="671" y="231" class="msa-console">console</text><text x="671" y="231" class="msa-smtp">smtp</text>
+    </g>
   </g>
 </svg>

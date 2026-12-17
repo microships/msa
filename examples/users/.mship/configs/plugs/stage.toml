@@ -1,0 +1,22 @@
+[entry.readUser]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"
+
+[entry.createUser]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"
+
+[entry.login]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"
+
+[exit.userStore]
+adapter = "mysql"
+host = "db.stage.example.invalid"
+port = 3306
+database = "users"
+username = "users_app"
+password = "$DB_PASSWORD"
+
+[exit.mailer]
+adapter = "console"

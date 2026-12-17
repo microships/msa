@@ -1,0 +1,7 @@
+[userStore]
+contract = "UserStore"
+operations = ["read", "create"]
+
+[mailer]
+contract = "Mailer"
+operations = ["send"]

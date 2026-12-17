@@ -1,0 +1,5 @@
+name = "users"
+version = "1.0.0"
+msa = "0.2.0-draft.1"
+format = 2
+env = "local"

@@ -1,0 +1,19 @@
+[readUser]
+contract = "ReadUser"
+transport = "http"
+method = "GET"
+path = "/users/{id}"
+
+[createUser]
+contract = "CreateUser"
+transport = "http"
+method = "POST"
+path = "/users"
+body = ["email"]
+
+[login]
+contract = "Login"
+transport = "http"
+method = "GET"
+path = "/login"
+open = true

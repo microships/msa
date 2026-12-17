@@ -2,3 +2,5 @@
 msd/dist/
 **/.msa/secrets/*
 !**/.msa/secrets/.gitignore
+**/.mship/secrets/*
+!**/.mship/secrets/.gitignore
