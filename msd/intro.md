@@ -2,7 +2,7 @@
 
 # Microship Assembly
 
-<div class="edition">MSA 0.2.0-draft.1 · Working draft · MSP 0.1.2 · Format 2</div>
+<div class="edition">MSA 0.2.0 · Released · MSP 0.1.2 · Format 2</div>
 
 ## 1. Read the boundary
 
@@ -34,7 +34,7 @@ A caller wants to read a user. It needs an entry, an address and an ID. The serv
 
 ### Scope and authority
 
-[MSP 0.1.2, section 4](https://github.com/microships/msp/blob/v0.1.2/sigil/intro.md) defines beta conformance. MSA proposes a portable boundary inventory, adapter selection and startup procedure. **Must** marks a requirement of this draft. Users is an example. Its names, endpoints and implementation choices are illustrative.
+[MSP 0.1.2, section 4](https://github.com/microships/msp/blob/v0.1.2/sigil/intro.md) defines beta conformance. MSA specifies a portable boundary inventory, adapter selection and startup procedure. **Must** marks a requirement of this MSA edition. Users is an example. Its names, endpoints and implementation choices are illustrative.
 
 ## 2. Select an assembly
 
@@ -64,7 +64,7 @@ The host supplies a project root. A reader starts at `.mship/mship.toml`. Public
 ~~~toml
 name = "users"
 version = "1.0.0"
-msa = "0.2.0-draft.1"
+msa = "0.2.0"
 format = 2
 env = "local"
 ~~~
@@ -259,7 +259,7 @@ A client needs the entry declaration and its selected public connection details.
 
 For `transport = "http"` the entry adapter must declare `origin` as a string. It supplies an absolute HTTP or HTTPS origin with a host and optional port, without credentials, path, query or fragment. It is the caller's destination. The host controls where to listen.
 
-The entry must declare `method` and `path`. This draft maps `GET` and `POST`. A path starts with a single slash. Use nonempty literal segments of ASCII letters, digits, underscores and hyphens or a whole segment like `{id}`. The root `/` is valid. Reject duplicate method and path patterns at the same origin, including patterns that differ only in variable names. Among matching routes a literal takes precedence over a variable at the first differing segment. Reject a call if the resulting path would select another entry.
+The entry must declare `method` and `path`. This edition maps `GET` and `POST`. A path starts with a single slash. Use nonempty literal segments of ASCII letters, digits, underscores and hyphens or a whole segment like `{id}`. The root `/` is valid. Reject duplicate method and path patterns at the same origin, including patterns that differ only in variable names. Among matching routes a literal takes precedence over a variable at the first differing segment. Reject a call if the resulting path would select another entry.
 
 ### Map arguments
 
@@ -336,7 +336,7 @@ All three entries are synchronous HTTP exchanges. The example promises no automa
 - `CreateUser` validates the email (400 on failure), calls `UserStore.create` and requests `Mailer.send`. Return the new ID (201). A duplicate (409) sends no mail. A store failure in either operation returns 503. A mail failure returns 503 and leaves a pending identity.
 - `Login` takes no parameters. Return an interactive sign-in page (200) or an unavailable result (503). The browser owns subsequent interaction.
 
-### Moving from the first draft
+### Moving from format 1
 
 The historical `.msa/` loader reads format 1. Format 2 uses `.mship/` exclusively. Reconstruct the port inventory from published contracts, register adapters, then translate each environment separately. Map `outros` to `exit`, `fKey` to `pKey` and `cKey` to `adapter` where the contracts agree. Review references, defaults and shared entries explicitly. Never merge the two trees or silently downgrade.
 
@@ -379,4 +379,4 @@ An MSN analyzer can add a comparison of ship pins with port keys and a summary o
 
 The Users assembly can produce a report without a schematic. Its `exit.userStore` row selects `memory` locally and `mysql` in stage and prod. The parameter schema identifies a secret password. Its value never appears in the report. A later packing run can add a diagram while preserving an existing `presentation.md`.
 
-<div class="edition">Microships · Assembly · 0.2.0-draft.1 · Unpublished proposal</div>
+<div class="edition">Microships · Assembly · 0.2.0 · Released</div>

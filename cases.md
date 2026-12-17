@@ -1,4 +1,4 @@
-# Users acceptance cases · MSA 0.2.0-draft.1
+# Users acceptance cases · MSA 0.2.0
 
 Start each case from a fresh copy of the public [Users files](examples/users/.mship). Supply a synthetic process map and private files in isolation. All hosts under `.invalid` are illustrative. Use fakes for transport and resources.
 
@@ -57,4 +57,4 @@ Prepare requests against the local origin with a recording transport, without lo
 3. On a fresh successful attempt, delay readiness of one supplier. Admit traffic only after every required binding is ready. Stop admission before draining and releasing on shutdown.
 4. Read a record without sending mail. On create, reject a duplicate before mail. Simulate failed mail after persistence and verify that the identity remains pending.
 
-The repository check covers the published example data. MUA v0.2.0 tests public format 2 inspection, HTTP clients and packing. The historical Go loader tests cover the format 1 example. Runtime conformance requires separate evidence from the host.
+The repository check covers the published example data. MUA v0.2.1 tests public format 2 inspection, HTTP clients and packing. The historical Go loader tests cover the format 1 example. Runtime conformance requires separate evidence from the host.

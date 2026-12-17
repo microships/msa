@@ -24,6 +24,9 @@ def read(path):
 class Users(unittest.TestCase):
     def test_edition(self):
         edition = json.loads((ROOT / "version.json").read_text(encoding="utf-8"))
+        if edition["status"] == "released":
+            self.assertRegex(edition["version"], r"^\d+\.\d+\.\d+$")
+            self.assertIn(f'MSA {edition["version"]} · Released', PAPER)
         manifest = read("mship.toml")
         self.assertEqual(manifest["msa"], edition["version"])
         self.assertEqual(manifest["format"], edition["configFormat"])

@@ -1,6 +1,6 @@
 # Microship Assembly
 
-**MSA 0.2.0-draft.1** describes a microship’s public ports, available adapters, per-environment plugs and scoped inputs. The host assembles these connections before admitting traffic. This working draft targets [MSP 0.1.2](https://github.com/microships/msp/tree/v0.1.2) and configuration format 2.
+**MSA 0.2.0** describes a microship’s public ports, available adapters, per-environment plugs and scoped inputs. The host assembles these connections before admitting traffic. This edition targets [MSP 0.1.2](https://github.com/microships/msp/tree/v0.1.2) and configuration format 2.
 
 - [Protocol](msd/intro.md) · Read the boundary, resolve a port, call an HTTP entry and handle startup failure.
 - [Packing](msd/intro.md#10-pack-a-public-assembly-report) · Generate a public multi-environment report and keep the authored presentation separate.
@@ -29,6 +29,6 @@ This check uses Python 3.11+ and the standard library. It compares the paper’s
 
 ## Compatibility
 
-MUA v0.1.0 and its Go loader use the previous [format 1 example](examples/users/.msa). That fixture remains in place for existing loader tests. MUA v0.2.0 targets format 2 and exposes section 10 as `mua packing run`. Use `mua msa --version` to identify the protocol tag targeted by your CLI. See section 9 for migration guidance. The reference does not prescribe a CLI name or SDK package.
+MUA v0.1.0 and its Go loader use the previous [format 1 example](examples/users/.msa). That fixture remains in place for existing loader tests. MUA v0.2.1 targets MSA 0.2.0 and format 2 and exposes section 10 as `mua packing run`. Use `mua msa --version` to identify the protocol tag targeted by your CLI. See section 9 for migration guidance. The reference does not prescribe a CLI name or SDK package.
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved. See [LICENSE](LICENSE).
