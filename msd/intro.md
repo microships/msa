@@ -2,7 +2,7 @@
 
 # Microship Assembly
 
-<div class="edition">MSA 0.2.0 · Released · MSP 0.1.2 · Format 2</div>
+<div class="edition">MSA 0.3.0 · Released · MSP 0.1.2 · Format 2</div>
 
 ## 1. Read the boundary
 
@@ -38,11 +38,15 @@ A caller wants to read a user. It needs an entry, an address and an ID. The serv
 
 ## 2. Select an assembly
 
-The host supplies a project root. A reader starts at `.mship/mship.toml`. Public assembly inputs are UTF-8 TOML. A private file is optional and uses the line format in section 6. The optional design directory is independent of startup.
+The host supplies a project root. A reader starts at `.mship/mship.toml`. The manifest and configuration tables use UTF-8 TOML. Public engine settings and private inputs use separate UTF-8 line files. The optional design directory is independent of startup.
 
 ~~~text
 .mship/
 ├── mship.toml
+├── env/
+│   ├── local.env
+│   ├── stage.env
+│   └── prod.env
 ├── msn/
 │   ├── <design>.msn
 │   └── <design>.svg
@@ -64,18 +68,56 @@ The host supplies a project root. A reader starts at `.mship/mship.toml`. Public
 ~~~toml
 name = "users"
 version = "1.0.0"
-msa = "0.2.0"
+msa = "0.3.0"
 format = 2
 env = "local"
+
+[commands]
+run = ""
 ~~~
 
 `name` identifies the mship. `version` identifies its release. `msa` names the required protocol edition and `format` the integer configuration format. These four fields are required. A reader must reject unsupported editions and formats. The optional `env` selects a project default.
+
+### Keep commands in one manifest
+
+The optional `[commands]` table holds public project tasks. Keys follow the identifier grammar below. Each value must be a string without NUL. An omitted or empty `run` leaves execution unconfigured. For example, a Go project could set `run = "go run ./bin"`. A command runner defines how to invoke a task and append arguments. Only an explicit request to run a trusted command permits execution.
+
+A reader must validate this table without evaluating it. Declaring a command grants no permission to resolve inputs. An executed command can use the invoking user’s privileges and inherited process environment. Keep credentials out of scripts. Omit command bodies from assembly reports. A host can discard this table after validation.
 
 ### Select exactly one environment
 
 1. Take the first nonempty selection in this order — explicit host input, process `MSA_ENV`, manifest `env`, then `local`.
 2. Require a full match for `[A-Za-z0-9_-]+`. Resolve all files inside the supplied `.mship/` tree. Reject invalid paths, escaping links and a missing selected plug file. Never retry with another environment.
-3. Read both port inventories, the adapter catalog and `configs/plugs/<env>.toml`. Only the matching `secrets/<env>.env` can contribute private inputs. A process override cannot switch the selected files mid-attempt.
+3. Read both port inventories, the adapter catalog and `configs/plugs/<env>.toml`. Use only the matching `env/<env>.env` for public engine defaults and `secrets/<env>.env` for private inputs. A process override cannot switch the selected files mid-attempt.
+
+### Configure the engine
+
+An initializer must create a public settings file for its initial environment, even if it contains only comments. For readers the selected public file is optional. Its settings belong to the mship. Commit one file per configured environment. Users sets `USER_PAGE_SIZE=10` locally, `50` in stage and `100` in prod. A reservation engine could use two independent durations.
+
+~~~dotenv
+STC_PROPOSAL=24h
+STC_CONFIRMED=24h
+~~~
+
+Read UTF-8 lines of `NAME=value`. Ignore blank lines and lines beginning with `#`. Split at the first equals sign and preserve the value literally. Names must match `[A-Za-z_][A-Za-z0-9_]*`. Reject duplicates, malformed lines, NUL and the reserved selector `MSA_ENV`. Never source this file in a shell, expand variables or export its contents to the process.
+
+The host defines allowed engine names, types, defaults and constraints. For those names a present process value overrides the file, even when empty. Validate the result before starting CORE. Missing required settings and invalid values must fail startup. A missing file contributes no settings. Keep this namespace separate from private inputs and adapter parameters. A public file cannot resolve a plug reference or grant permission to read a process variable.
+
+### Suggested source layout
+
+The following scaffold illustrates ownership. Languages may use other paths. Readers locate the assembly through `.mship/` alone.
+
+~~~text
+project/
+├── .mship/       public assembly, design and private input boundary
+├── bin/          executable entry points and composition
+└── lib/
+    ├── entry/    HTTP, gRPC and worker adapters
+    ├── core/     use cases, domain rules and port interfaces
+    └── exit/     database, queue and external service adapters
+~~~
+
+At startup, `bin/` selects the environment, validates engine settings, constructs exit adapters and injects them into CORE. It connects entry handlers to use cases and starts listeners last. During a request the packet travels from ENTRY through CORE to any required EXIT. The source dependencies point inward. Both adapter layers depend on contracts owned by CORE. CORE can run against test doubles without importing either layer. An executable in `bin/` can serve several entry ports.
 
 ### Parsing rules
 
@@ -336,6 +378,10 @@ All three entries are synchronous HTTP exchanges. The example promises no automa
 - `CreateUser` validates the email (400 on failure), calls `UserStore.create` and requests `Mailer.send`. Return the new ID (201). A duplicate (409) sends no mail. A store failure in either operation returns 503. A mail failure returns 503 and leaves a pending identity.
 - `Login` takes no parameters. Return an interactive sign-in page (200) or an unavailable result (503). The browser owns subsequent interaction.
 
+### Moving from MSA 0.2.0
+
+Keep configuration format 2 and the mship release identity. Update the host to accept this edition and validate `[commands]` before changing the `msa` field. Move any previous tool-specific commands into the manifest, check for conflicts and retire the old file only after the new manifest is saved. Preserve port keys and plugs. Add public engine settings independently of private files. Older readers can reject the new edition.
+
 ### Moving from format 1
 
 The historical `.msa/` loader reads format 1. Format 2 uses `.mship/` exclusively. Reconstruct the port inventory from published contracts, register adapters, then translate each environment separately. Map `outros` to `exit`, `fKey` to `pKey` and `cKey` to `adapter` where the contracts agree. Review references, defaults and shared entries explicitly. Never merge the two trees or silently downgrade.
@@ -371,7 +417,7 @@ The first three names belong to the report generator. It must always write `msa_
 | Adapters | Adapter key, direction, contracts, transport and parameter types |
 | Plugs | Adapter selection and public parameters for each direction and key across all declared environments |
 
-Validate every plug file, including the default, before writing. Ignore runtime environment selection. Order keys and environments deterministically. Escape supplied text as data. Keep references unresolved and redact private parameters. Never read the secrets directory, run project commands, instantiate adapters or contact a supplier.
+Validate every plug file and its matching public settings, including the default environment, before writing. Ignore runtime environment selection. Order keys and environments deterministically. Escape supplied text as data. Keep references unresolved and redact private parameters. Exclude command bodies and engine setting values. Never read the secrets directory, run project commands, instantiate adapters or contact a supplier.
 
 An MSN analyzer can add a comparison of ship pins with port keys and a summary of declared walks and flows. Attribute this evidence to the design. A walk illustrates one scenario. Its visited exits do not establish that every request takes that path. A binding alone cannot establish an internal call, a response status or a live service's availability.
 
@@ -379,4 +425,4 @@ An MSN analyzer can add a comparison of ship pins with port keys and a summary o
 
 The Users assembly can produce a report without a schematic. Its `exit.userStore` row selects `memory` locally and `mysql` in stage and prod. The parameter schema identifies a secret password. Its value never appears in the report. A later packing run can add a diagram while preserving an existing `presentation.md`.
 
-<div class="edition">Microships · Assembly · 0.2.0 · Released</div>
+<div class="edition">Microships · Assembly · 0.3.0 · Released</div>

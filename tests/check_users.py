@@ -45,6 +45,13 @@ class Users(unittest.TestCase):
         ]
         self.assertEqual([tomllib.loads(s) for s in snippets], [read(p) for p in paths])
 
+    def test_project_inputs(self):
+        self.assertEqual(read("mship.toml")["commands"], {"run": ""})
+        self.assertFalse((USERS / "mua.toml").exists())
+        for env, size in (("local", 10), ("stage", 50), ("prod", 100)):
+            settings = (USERS / "env" / f"{env}.env").read_text(encoding="utf-8")
+            self.assertEqual(settings, f"USER_PAGE_SIZE={size}\n")
+
     def test_bindings(self):
         entries = read("configs/ports/entries.toml")
         exits = read("configs/ports/exits.toml")

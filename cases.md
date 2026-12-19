@@ -1,4 +1,4 @@
-# Users acceptance cases · MSA 0.2.0
+# Users acceptance cases · MSA 0.3.0
 
 Start each case from a fresh copy of the public [Users files](examples/users/.mship). Supply a synthetic process map and private files in isolation. All hosts under `.invalid` are illustrative. Use fakes for transport and resources.
 
@@ -15,6 +15,18 @@ Start each case from a fresh copy of the public [Users files](examples/users/.ms
 | Remove all exits and exit adapters from a service with no suppliers | Empty exit inventory and no exit plugs are valid. |
 | Stage without private inputs | Show `mysql`, integer 3306 and the reference `$DB_PASSWORD`. Preserve the token on a public round trip. |
 | Stage with a quoted port, an extra parameter, a missing username or a literal password | Reject without echoing values. |
+
+## Manifest and public settings
+
+| Case | Expected observation |
+| --- | --- |
+| Missing commands or empty run | The assembly remains valid. No task runs. |
+| Integer task, invalid name or nested task table | Reject the manifest without printing scripts. |
+| Select stage | Read `USER_PAGE_SIZE=50` from the stage file. Ignore local and prod. |
+| Duplicate name, malformed line or assignment to MSA_ENV | Reject the selected settings. |
+| Public setting contains dollars or equals signs | Preserve the literal value. Do not expand it or use it as an adapter input. |
+| Run a public report | Omit engine values and command bodies. |
+| Existing project with a different source layout | Resolve the assembly independently of the source directories. |
 
 ## Input resolution
 
@@ -57,4 +69,4 @@ Prepare requests against the local origin with a recording transport, without lo
 3. On a fresh successful attempt, delay readiness of one supplier. Admit traffic only after every required binding is ready. Stop admission before draining and releasing on shutdown.
 4. Read a record without sending mail. On create, reject a duplicate before mail. Simulate failed mail after persistence and verify that the identity remains pending.
 
-The repository check covers the published example data. MUA v0.2.1 tests public format 2 inspection, HTTP clients and packing. The historical Go loader tests cover the format 1 example. Runtime conformance requires separate evidence from the host.
+The repository check covers the published example data. MUA v0.3.0 tests public format 2 inspection, HTTP clients and packing. The historical Go loader tests cover the format 1 example. Runtime conformance requires separate evidence from the host.
