@@ -1,0 +1,10 @@
+[userStore]
+adapter = "mysql"
+host = "db.stage.example.invalid"
+port = 3306
+database = "users"
+username = "users_app"
+password = "$DB_PASSWORD"
+
+[mailer]
+adapter = "console"

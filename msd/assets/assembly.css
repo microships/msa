@@ -47,17 +47,17 @@
 .msd-chapter .figure-controls label:has(:checked) { color: var(--accent) }
 .msa-board :is(.msa-mysql,.msa-smtp) { display: none }
 @media screen {
-  .msd-chapter:has(:is(#msa-stage,#msa-prod):checked) .msa-memory,
-  .msd-chapter:has(#msa-prod:checked) .msa-console { display: none }
-  .msd-chapter:has(:is(#msa-stage,#msa-prod):checked) .msa-mysql,
-  .msd-chapter:has(#msa-prod:checked) .msa-smtp { display: inline }
+  .msd-chapter:has(:is(#msa-stage,#msa-production):checked) .msa-memory,
+  .msd-chapter:has(#msa-production:checked) .msa-console { display: none }
+  .msd-chapter:has(:is(#msa-stage,#msa-production):checked) .msa-mysql,
+  .msd-chapter:has(#msa-production:checked) .msa-smtp { display: inline }
 }
 @media screen {
   .msd-chapter { overflow-wrap: anywhere }
   .msd-chapter table { width: 100% }
   .msd-chapter:has(#msa-local:checked) table:first-of-type tbody tr:nth-child(1),
   .msd-chapter:has(#msa-stage:checked) table:first-of-type tbody tr:nth-child(2),
-  .msd-chapter:has(#msa-prod:checked) table:first-of-type tbody tr:nth-child(3) {
+  .msd-chapter:has(#msa-production:checked) table:first-of-type tbody tr:nth-child(3) {
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 8%, var(--surface));
     box-shadow: inset 2px 0 var(--accent)
@@ -77,4 +77,12 @@
   .msd-chapter .figure-controls fieldset { width: 100%; display: flex; justify-content: space-between }
   .msd-chapter pre { white-space: pre-wrap; overflow-wrap: anywhere }
   .msd-chapter pre code { white-space: inherit }
+}
+
+.msd-chapter .topics {display:flex;gap:.3em 1.1em;flex-wrap:wrap;margin-top:1em}
+.msd-chapter .topics a {text-decoration:none;border-bottom:1px solid var(--border)}
+@media print {
+  .msd-chapter .topics {display:none}
+  .msd-chapter :is(h2,h3,pre,table) {overflow-wrap:anywhere}
+  .msd-chapter :is([id$="-keep-commands-in-one-manifest"],[id$="-suggested-source-layout"],[id$="-moving-from-msa-030-format-2"]) {break-before:page}
 }

@@ -1,8 +1,12 @@
 name = "users"
 version = "1.0.0"
-msa = "0.3.0"
-format = 2
+msa = "0.4.0"
+format = 3
 env = "local"
 
 [commands]
 run = ""
+vet = "mua vet --all"
+meta = "mua meta run"
+packing = "mua packing run"
+all = "mua vet --all && mua packing run"

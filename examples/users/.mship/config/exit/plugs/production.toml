@@ -1,0 +1,12 @@
+[userStore]
+adapter = "mysql"
+host = "$DB_HOST"
+port = 3306
+database = "users"
+username = "users_app"
+password = "$DB_PASSWORD"
+
+[mailer]
+adapter = "smtp"
+relay = "mail.example.invalid:587"
+password = "$SMTP_PASSWORD"

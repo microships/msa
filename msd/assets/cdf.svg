@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 278" class="msa-board" role="img" aria-labelledby="cdf-title cdf-desc">
+  <title id="cdf-title">One registration, three views</title>
+  <desc id="cdf-desc">The component diagram connects registration to storage and mail. The logical data model connects one user to one identity. The flow commits the records before requesting mail.</desc>
+  <g class="panel">
+    <rect x="3" y="4" width="397" height="157" rx="10"/>
+    <rect x="410" y="4" width="397" height="157" rx="10"/>
+    <rect x="3" y="171" width="804" height="101" rx="10"/>
+  </g>
+  <g class="cap">
+    <text x="21" y="31">C / COMPONENTS</text>
+    <text x="430" y="31">D / PERSISTED DATA</text>
+    <text x="21" y="199">F / FLOW · SUCCESS</text>
+  </g>
+  <g class="wire">
+    <path d="M122 93H152l-7-5m7 5-7 5M254 93h16V66h24l-7-5m7 5-7 5M270 93v27h24l-7-5m7 5-7 5"/>
+    <path d="M566 94H649m-74-7v14m6-14v14m58-14v14m-6-14v14"/>
+    <path d="M140 234H189l-7-5m7 5-7 5M311 234H361l-7-5m7 5-7 5M528 234H577l-7-5m7 5-7 5M688 234H727l-7-5m7 5-7 5"/>
+  </g>
+  <g class="port">
+    <rect x="18" y="74" width="104" height="38" rx="6"/>
+    <rect x="153" y="74" width="101" height="38" rx="6"/>
+    <rect x="295" y="47" width="87" height="38" rx="19"/>
+    <rect x="295" y="101" width="87" height="38" rx="19"/>
+    <rect x="431" y="52" width="135" height="83" rx="5"/>
+    <rect x="649" y="52" width="139" height="83" rx="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="70" y="98">createUser</text><text x="204" y="98">register</text>
+    <text x="338" y="71">store</text><text x="338" y="125">mail</text>
+    <text x="499" y="77">USER</text><text x="718" y="77">IDENTITY</text>
+    <g class="label">
+      <text x="499" y="101">id · PK</text><text x="499" y="121">email · UK</text>
+      <text x="718" y="101">userId · FK</text><text x="718" y="121">status</text><text x="607" y="77">1 : 1</text>
+    </g>
+    <text x="76" y="239">createUser</text><text x="251" y="239">validate</text>
+    <text x="446" y="239">commit both</text><text x="632" y="239">send mail</text><text x="761" y="239">201</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+[readUser]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"
+
+[createUser]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"
+
+[login]
+adapter = "httpServer"
+origin = "https://stage.example.invalid"

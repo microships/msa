@@ -1,38 +1,45 @@
 # Microship Assembly
 
-**MSA 0.3.0** describes a microship’s public ports, available adapters, per-environment plugs and scoped inputs. The host assembles these connections before admitting traffic. This edition targets [MSP 0.1.2](https://github.com/microships/msp/tree/v0.1.2) and configuration format 2.
+**MSA 0.4.0 · released format 3.** The protocol applies to any microship. The Users example illustrates one implementation. A microship describes its public contracts, implementations, settings and design inside `.mship/`. Entry and Exit each own their ports, adapters and environment plugs.
 
-- [Protocol](msd/intro.md) · Read the boundary, resolve a port, call an HTTP entry and handle startup failure.
-- [Packing](msd/intro.md#10-pack-a-public-assembly-report) · Generate a public multi-environment report and keep the authored presentation separate.
-- [Users example](examples/users/.mship) · Compare local, stage and prod without credentials or a running service.
-- [Acceptance cases](cases.md) · Check a reader, a client and a host independently.
-- [Edition metadata](version.json) · The protocol edition, configuration format and mship release advance independently.
+The [released MSA 0.3.0](https://github.com/microships/msa/tree/v0.3.0) remains the format 2 reference for MUA 0.3.0. Use that tag for existing deployments. MUA 0.4.0 implements public format 3 operations and preserves format 2 support. The release retains the [MSP 0.1.2](https://github.com/microships/msp/tree/v0.1.2) conformance requirements.
 
-## Project layout
+- [Protocol](msd/intro.md) · Read the boundary, select an environment, call a port and start or unwind the host.
+- [Users assembly](examples/users/.mship) · Compare `local`, `stage` and `production`. The [manifest](examples/users/.mship/mship.toml) contains release identity and tasks. [Metrics](examples/users/.mship/meta.toml) are derived.
+- [Component](examples/users/.mship/docs/component-diagram.md), [Data](examples/users/.mship/docs/data-diagram.md) and [Flow](examples/users/.mship/docs/flow-diagram.md) · Follow registration across the system and its persisted records.
+- [Schematic](examples/users/.mship/msn/users.msn) · Inspect the [MSN drawing](examples/users/.mship/msn/users.svg) behind the five Core leaves and three directed connections. The MSN source owns topology. Port inventories cross-check its public pins. Adapter catalogs supply the implementation counts.
+- [Packing](msd/intro.md#12-pack-a-public-assembly-report) · Produce a portable report from public inputs alone. The [package index](msd/intro.md#13-read-the-package-index) links the presentation, covers, report, metrics and diagrams.
+- [Acceptance cases](cases.md) · Check the reader, client, host and proposed packer separately.
 
-The [manifest](examples/users/.mship/mship.toml) holds the release identity, default environment and optional `[commands]`. [Public engine defaults](examples/users/.mship/env) belong to one environment each. Plugs select adapters. Credentials stay private. See [section 2](msd/intro.md#2-select-an-assembly) for the suggested `bin/` composition root and `lib/entry`, `lib/core` and `lib/exit` boundaries.
+## Try format 3
 
-## Build the reference
-
-With MUD installed through MSDK, run these commands from this repository. The historical `msd` command also works.
+With MUA 0.4.0 on PATH, run these commands in a new empty directory.
 
 ~~~sh
+mua init sample --scaffold
+mua meta run
+mua packing run
+~~~
+
+Open `packing/info.md` or read `packing/schema.json`. Use `mua run --task all` to validate and pack together. Only projects with a design need MUS and librsvg. Review public documents and artwork before sharing the package.
+
+## Build and verify
+
+~~~sh
+python3 tests/check_users.py
 mud dist
 mud pdf --hide-ui -o msd/dist/msa.pdf
 ~~~
 
-Open `msd/dist/index.html` and switch environments in the first figure. The PDF includes the comparison table. Generated files stay local.
+The Python 3.11+ checks compare the paper with the public fixture, its six plug files, diagrams and metrics. They never inspect private inputs or start a service. The [edition metadata](version.json) belongs to the protocol. The example manifest identifies a separate component release.
 
-## Verify the example
+To verify or regenerate the optional example drawing with MUS and Render 2.1.0, run
 
 ~~~sh
-python3 tests/check_users.py
+mus vet examples/users/.mship/msn/users.msn
+mus static examples/users/.mship/msn/users.msn --engine 2.1.0 --theme inherited -o examples/users/.mship/msn/users.svg
 ~~~
 
-This check uses Python 3.11+ and the standard library. It compares the paper’s TOML with the public example and checks the three sets of bindings. It never loads private files, contacts suppliers or starts a service.
-
-## Compatibility
-
-MUA v0.1.0 and its Go loader use the previous [format 1 example](examples/users/.msa). That fixture remains in place for existing loader tests. MUA v0.3.0 targets MSA 0.3.0 and format 2 and exposes section 10 as `mua packing run`. Use `mua msa --version` to identify the protocol tag targeted by your CLI. See section 9 for migration guidance. The reference does not prescribe a CLI name or SDK package.
+Open `msd/dist/index.html` to switch environments. The PDF includes a static comparison. Generated publication files stay local. The historical [format 1 fixture](examples/users/.msa) remains available for the original loader.
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved. See [LICENSE](LICENSE).

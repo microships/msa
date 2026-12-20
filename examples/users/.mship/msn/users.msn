@@ -1,0 +1,115 @@
+msn "2.1.0"
+ship users {
+  shape: [3, 1]
+  input readUser { sub: "readUser" }
+  input createUser { sub: "createUser" }
+  input login { sub: "login" }
+  output userStore { sub: "userStore" }
+  output mailer { sub: "mailer" }
+
+  area ENTRY {
+    space: local
+    at: [0, 0] shape: [1, 3] scale: expand
+    pin readUser { side: west offset: 167 }
+    pin createUser { side: west offset: 500 }
+    pin login { side: west offset: 833 }
+    pin query { side: east offset: 167 }
+    pin create { side: east offset: 500 }
+    pin page { side: east offset: 833 }
+    c http {
+      at: [0, 1] kind: handler sub: "HTTP"
+      pin get { side: west offset: 167 }
+      pin post { side: west offset: 500 }
+      pin open { side: west offset: 833 }
+      pin query { side: east offset: 167 }
+      pin create { side: east offset: 500 }
+      pin page { side: east offset: 833 }
+    }
+    readUser -> http.get
+    createUser -> http.post
+    login -> http.open
+    http.query -> query
+    http.create -> create
+    http.page -> page
+  }
+
+  area CORE {
+    space: local
+    at: [1, 0] shape: [2, 3] scale: expand
+    pin query { side: west offset: 167 }
+    pin create { side: west offset: 500 }
+    pin page { side: west offset: 833 }
+    pin records { side: east offset: 167 }
+    pin send { side: east offset: 500 }
+
+    c lookup {
+      at: [0, 0] kind: service sub: "lookup"
+      pin start { side: west offset: 500 }
+      pin read { side: east offset: 500 }
+    }
+    c register {
+      at: [0, 1] kind: service sub: "register"
+      pin start { side: west offset: 500 }
+      pin write { side: north offset: 500 }
+      pin send { side: east offset: 500 }
+    }
+    c signIn {
+      at: [0, 2] kind: service sub: "signIn"
+      pin start { side: west offset: 500 }
+    }
+    i store {
+      at: [1, 0] kind: repository port: out sub: "store"
+      pin read { side: west offset: 500 }
+      pin create { side: south offset: 500 }
+      pin call { side: east offset: 500 }
+    }
+    i mail {
+      at: [1, 1] kind: client port: out sub: "mail"
+      pin send { side: west offset: 500 }
+      pin call { side: east offset: 500 }
+    }
+
+    query -> lookup.start
+    create -> register.start
+    page -> signIn.start
+    lookup.read -> store.read
+    register.write -> store.create
+    register.send -> mail.send
+    store.call -> records
+    mail.call -> send
+  }
+
+  area EXIT {
+    space: local
+    at: [2, 0] shape: [1, 2] scale: expand
+    pin records { side: west offset: 250 }
+    pin send { side: west offset: 750 }
+    pin userStore { side: east offset: 250 }
+    pin mailer { side: east offset: 750 }
+    c persistence {
+      at: [0, 0] kind: adapter sub: "UserStore"
+      pin accept { side: west offset: 500 }
+      pin call { side: east offset: 500 }
+    }
+    c delivery {
+      at: [0, 1] kind: adapter sub: "Mailer"
+      pin accept { side: west offset: 500 }
+      pin call { side: east offset: 500 }
+    }
+    records -> persistence.accept
+    persistence.call -> userStore
+    send -> delivery.accept
+    delivery.call -> mailer
+  }
+
+  readUser -> ENTRY.readUser
+  createUser -> ENTRY.createUser
+  login -> ENTRY.login
+  ENTRY.query -> CORE.query
+  ENTRY.create -> CORE.create
+  ENTRY.page -> CORE.page
+  CORE.records -> EXIT.records
+  CORE.send -> EXIT.send
+  EXIT.userStore -> userStore
+  EXIT.mailer -> mailer
+}

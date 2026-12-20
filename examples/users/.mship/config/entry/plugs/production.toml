@@ -1,0 +1,11 @@
+[readUser]
+adapter = "httpServer"
+origin = "https://users.example.invalid"
+
+[createUser]
+adapter = "httpServer"
+origin = "https://users.example.invalid"
+
+[login]
+adapter = "httpServer"
+origin = "https://users.example.invalid"

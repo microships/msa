@@ -1,15 +1,7 @@
-[httpServer]
-direction = "entry"
-implements = ["ReadUser", "CreateUser", "Login"]
-transport = "http"
-params = { origin = "string" }
-
 [memory]
-direction = "exit"
 implements = ["UserStore"]
 
 [mysql]
-direction = "exit"
 implements = ["UserStore"]
 [mysql.params]
 host = "string"
@@ -19,10 +11,8 @@ username = "string"
 password = "secret"
 
 [console]
-direction = "exit"
 implements = ["Mailer"]
 
 [smtp]
-direction = "exit"
 implements = ["Mailer"]
 params = { relay = "string", password = "secret" }
