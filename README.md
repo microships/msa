@@ -27,7 +27,7 @@ Open `packing/info.md` or read `packing/schema.json`. Use `mua run --task all` t
 
 ~~~sh
 python3 tests/check_users.py
-mud dist
+make dist
 mud pdf --hide-ui -o msd/dist/msa.pdf
 ~~~
 
@@ -41,5 +41,9 @@ mus static examples/users/.mship/msn/users.msn --engine 2.1.0 --theme inherited 
 ~~~
 
 Open `msd/dist/index.html` to switch environments. The PDF includes a static comparison. Generated publication files stay local. The historical [format 1 fixture](examples/users/.msa) remains available for the original loader.
+
+## Reference index
+
+[Open the GitHub references](msd/index.toml). Run `make dist` to build `msd/dist/index.html` and `msd/dist/index.toml` together. The source index on `main` supports discovery. Resolve stable Git tags for the actual reading list or use the edition required by the component. See the [developer guide](https://github.com/microships/agents/blob/main/developer.md).
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved. See [LICENSE](LICENSE).

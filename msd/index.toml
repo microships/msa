@@ -1,0 +1,40 @@
+format = 1
+
+[document]
+key = "msa"
+title = "Microship Assembly"
+edition = "0.4.0"
+phase = "Assembly"
+source = "msd/intro.md"
+github = "https://github.com/microships/msa"
+
+[references.msp]
+title = "Microship Protocol"
+topic = "Engineering bridge, Design, Assembly and Distribution"
+github = "https://github.com/microships/msp"
+index = "https://github.com/microships/msp/blob/main/sigil/index.toml"
+selection = "latest-stable"
+
+[references.msn]
+title = "Microship Schematic Notation"
+topic = "Nodes, I/O pins, traces, packets, walks and flows"
+github = "https://github.com/microships/msn"
+index = "https://github.com/microships/msn/blob/main/msd/index.toml"
+selection = "latest-stable"
+
+[references.msm]
+title = "Microship Structural Model"
+topic = "Entry, Core, Exit, pin ownership and schematic templates"
+github = "https://github.com/microships/msm"
+index = "https://github.com/microships/msm/blob/main/msd/index.toml"
+selection = "latest-stable"
+
+[references.mst]
+title = "Microship Types"
+topic = "M and X classes, size, structural complexity and distribution records"
+github = "https://github.com/microships/mst"
+index = "https://github.com/microships/mst/blob/main/msd/index.toml"
+selection = "latest-stable"
+
+[tools.mua]
+github = "https://github.com/microships/mua"
